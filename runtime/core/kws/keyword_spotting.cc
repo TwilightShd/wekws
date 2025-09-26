@@ -84,8 +84,8 @@ void KeywordSpotting::Forward(const std::vector<std::vector<float>>& feats,
   // 4. Get keyword prob
   float* data = ort_outputs[0].GetTensorMutableData<float>();
   auto type_info = ort_outputs[0].GetTensorTypeAndShapeInfo();
-  int num_outputs = type_info.GetShape()[1];
-  int output_dim = type_info.GetShape()[2];
+  int num_outputs = type_info.GetShape()[0];
+  int output_dim = type_info.GetShape()[1];
   prob->resize(num_outputs);
   for (int i = 0; i < num_outputs; i++) {
     (*prob)[i].resize(output_dim);
